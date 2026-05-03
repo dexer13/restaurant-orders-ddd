@@ -1,58 +1,27 @@
 # Restaurant Orders DDD
 
+**Última actualización:** 03/05/2026 12:34 PM
+
+> **Nota:** Para contexto completo, ver `ia_context/windows_context.md`
+
+---
+
 API para gestionar pedidos de restaurante con arquitectura DDD (Domain-Driven Design).
 
 ## Estructura
 
 ```
 src/
-├── dominio/           # Entidades, value objects, eventos, servicios de dominio
-│   ├── entidades/
-│   ├── value_objects/
-│   ├── eventos/
-│   ├── repositorios/
-│   └── servicios/
-├── aplicacion/        # Casos de uso
-│   └── casos_uso/
-├── infraestructura/    # Implementaciones (repositorios, DB)
-│   └── repositorios/
-└── api/               # FastAPI routes
-    └── rutas/
+├── pedidos/      # Bounded Context: Pedidos
+├── clientes/    # Bounded Context: Clientes  
+└── menu/        # Bounded Context: Menú
 ```
 
-## Casos de Uso
+## Tech Stack
 
-### 1. Crear Pedido
-Crea un nuevo pedido en estado `pendiente`.
-
-**Input:** `cliente_id`, `cliente_nombre`  
-**Output:** `PedidoCreadoEvent` con `pedido_id`, `cliente_id`, `total`
-
-### 2. Agregar Línea Pedido
-Agrega items al pedido.
-
-**Input:** `pedido_id`, `menu_item_id`, `nombre`, `cantidad`, `precio_unitario`  
-**Output:** `Pedido` actualizado
-
-### 3. Confirmar Pedido
-Confirma un pedido pendiente, cambiando su estado a `confirmado`.
-
-**Input:** `pedido_id`  
-**Output:** `Pedido` confirmado
-
-### 4. Cancelar Pedido
-Cancela un pedido (no permitido si ya fue `entregado`).
-
-**Input:** `pedido_id`  
-**Output:** `Pedido` cancelado
-
-## Estados del Pedido
-
-```
-pendiente → confirmado → en_preparacion → listo → entregado
-                                                    ↓
-                                               cancelado
-```
+- **Framework:** FastAPI
+- **Lenguaje:** Python 3.11
+- **Testing:** pytest (11 tests, ~80% coverage)
 
 ## API Endpoints
 
@@ -60,22 +29,22 @@ pendiente → confirmado → en_preparacion → listo → entregado
 |--------|----------|-------------|
 | POST | `/pedidos/` | Crear pedido |
 | GET | `/pedidos/` | Listar pedidos |
-| GET | `/pedidos/{id}` | Obtener pedido |
-| POST | `/pedidos/{id}/lineas` | Agregar línea |
-| POST | `/pedidos/{id}/confirmar` | Confirmar pedido |
-| POST | `/pedidos/{id}/cancelar` | Cancelar pedido |
+| POST | `/clientes/` | Crear cliente |
+| GET | `/clientes/` | Listar clientes |
+| POST | `/menu/` | Crear item menú |
+| GET | `/menu/` | Listar menú |
 
 ## Ejecución
 
 ```bash
-# Con Docker
+# Docker
 docker compose up --build -d
 
-# Local
-poetry install
-poetry run uvicorn src.api.main:app --reload
+# Tests
+docker compose exec -e PYTHONPATH=. api pytest tests/ -v
 ```
 
-## Documentación
+## Links
 
-Swagger UI: http://localhost:8000/docs
+- **Repository:** https://github.com/dexer13/restaurant-orders-ddd
+- **Swagger UI:** http://localhost:8000/docs
