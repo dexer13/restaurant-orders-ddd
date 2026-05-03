@@ -1,0 +1,21 @@
+[tool.poetry]
+name = "restaurante-pedidos"
+version = "0.1.0"
+description = "Sistema de pedidos de restaurante con arquitectura DDD"
+authors = ["Desarrollador"]
+
+[tool.poetry.dependencies]
+python = "^3.11"
+fastapi = "^0.115.0"
+uvicorn = "^0.32.0"
+pydantic = "^2.9.0"
+sqlalchemy = "^2.0.0"
+pydantic-settings = "^2.6.0"
+
+[tool.poetry.dev-dependencies]
+pytest = "^8.3.0"
+pytest-asyncio = "^0.24.0"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
