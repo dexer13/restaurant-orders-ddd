@@ -1,6 +1,6 @@
 from abc import ABC, abstractmethod
 from typing import List, Optional
-from src.dominio.entidades.pedido import Pedido
+from src.pedidos.dominio.entidades.pedido import Pedido
 
 
 class PedidoRepository(ABC):

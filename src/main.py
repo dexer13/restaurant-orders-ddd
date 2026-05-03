@@ -1,6 +1,7 @@
 from fastapi import FastAPI
-from src.api.rutas.pedidos import router as pedidos_router
-from src.api.rutas.clientes import router as clientes_router
+from src.pedidos.api.rutas.pedidos import router as pedidos_router
+from src.clientes.api.rutas.clientes import router as clientes_router
+from src.menu.api.rutas.menu import router as menu_router
 
 app = FastAPI(
     title="Restaurant Orders API",
@@ -10,6 +11,7 @@ app = FastAPI(
 
 app.include_router(pedidos_router)
 app.include_router(clientes_router)
+app.include_router(menu_router)
 
 
 @app.get("/health")

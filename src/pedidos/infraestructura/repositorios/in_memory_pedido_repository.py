@@ -1,6 +1,6 @@
 from typing import List, Optional
-from src.dominio.entidades.pedido import Pedido
-from src.dominio.repositorios.interfaces import PedidoRepository
+from src.pedidos.dominio.entidades.pedido import Pedido
+from src.pedidos.dominio.repositorios.pedido_repository import PedidoRepository
 
 
 class InMemoryPedidoRepository(PedidoRepository):

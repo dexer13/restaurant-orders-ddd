@@ -1,6 +1,5 @@
-from typing import List
-from src.dominio.entidades.pedido import Pedido
-from src.dominio.eventos.dominio_eventos import PedidoCreadoEvent
+from src.pedidos.dominio.entidades.pedido import Pedido
+from src.pedidos.dominio.eventos.pedido_eventos import PedidoCreadoEvent
 
 
 class CrearPedidoInput:

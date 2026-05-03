@@ -1,5 +1,6 @@
 import uuid
 
+
 class Cliente:
     def __init__(self, nombre: str, email: str, telefono: str):
         self.id = str(uuid.uuid4())

@@ -1,10 +1,10 @@
-from fastapi import APIRouter, HTTPException, Depends
+from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel
-from typing import List, Optional
+from typing import List
 
-from src.dominio.entidades.pedido import Pedido
-from src.dominio.servicios.pedido_service import PedidoService
-from src.infraestructura.repositorios.pedido_repository_impl import InMemoryPedidoRepository
+from src.pedidos.dominio.entidades.pedido import Pedido, EstadoPedido
+from src.pedidos.dominio.servicios.pedido_service import PedidoService
+from src.pedidos.infraestructura.repositorios.in_memory_pedido_repository import InMemoryPedidoRepository
 
 router = APIRouter(prefix="/pedidos", tags=["pedidos"])
 
@@ -22,11 +22,6 @@ class LineaPedidoDTO(BaseModel):
 class CrearPedidoRequest(BaseModel):
     cliente_id: str
     cliente_nombre: str
-
-
-class AgregarLineaRequest(BaseModel):
-    pedido_id: str
-    linea: LineaPedidoDTO
 
 
 class PedidoResponse(BaseModel):

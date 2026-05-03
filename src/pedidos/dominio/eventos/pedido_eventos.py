@@ -1,6 +1,7 @@
 from datetime import datetime
 from typing import Final
 
+
 class PedidoCreadoEvent:
     def __init__(self, pedido_id: str, cliente_id: str, total: float):
         self.pedido_id = pedido_id

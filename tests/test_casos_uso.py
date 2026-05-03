@@ -1,8 +1,8 @@
 import pytest
-from src.dominio.entidades.pedido import Pedido, EstadoPedido
-from src.dominio.servicios.pedido_service import PedidoService
-from src.infraestructura.repositorios.pedido_repository_impl import InMemoryPedidoRepository
-from src.aplicacion.casos_uso.crear_pedido import (
+from src.pedidos.dominio.entidades.pedido import Pedido, EstadoPedido
+from src.pedidos.dominio.servicios.pedido_service import PedidoService
+from src.pedidos.infraestructura.repositorios.in_memory_pedido_repository import InMemoryPedidoRepository
+from src.pedidos.aplicacion.casos_uso.crear_pedido import (
     CrearPedidoInput,
     CrearPedidoUseCase,
     AgregarLineaPedidoInput,
@@ -126,3 +126,23 @@ class TestPedidoService:
         
         with pytest.raises(ValueError, match="No se puede cancelar"):
             service.cancelar(pedido)
+    
+    def test_iniciar_preparacion(self):
+        pedido = Pedido(cliente_id="cli-001", cliente_nombre="Juan")
+        pedido.confirmar()
+        service = PedidoService()
+        
+        service.iniciar_preparacion(pedido)
+        
+        assert pedido.estado == EstadoPedido.EN_PREPARACION
+    
+    def test_entregar_pedido(self):
+        pedido = Pedido(cliente_id="cli-001", cliente_nombre="Juan")
+        pedido.confirmar()
+        pedido.iniciar_preparacion()
+        pedido.marcar_listo()
+        service = PedidoService()
+        
+        service.entregar(pedido)
+        
+        assert pedido.estado == EstadoPedido.ENTREGADO

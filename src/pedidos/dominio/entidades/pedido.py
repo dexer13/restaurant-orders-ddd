@@ -3,6 +3,7 @@ from datetime import datetime
 from enum import Enum
 import uuid
 
+
 class EstadoPedido(str, Enum):
     PENDIENTE = "pendiente"
     CONFIRMADO = "confirmado"
@@ -54,16 +55,28 @@ class Pedido:
         self.estado = EstadoPedido.CONFIRMADO
         self.fecha_actualizacion = datetime.now()
     
-    def cancelar(self):
-        if self.estado in (EstadoPedido.ENTREGADO,):
-            raise ValueError(f"No se puede cancelar un pedido {self.estado}")
-        self.estado = EstadoPedido.CANCELADO
+    def iniciar_preparacion(self):
+        if self.estado != EstadoPedido.CONFIRMADO:
+            raise ValueError(f"No se puede iniciar preparación en estado {self.estado}")
+        self.estado = EstadoPedido.EN_PREPARACION
         self.fecha_actualizacion = datetime.now()
     
     def marcar_listo(self):
         if self.estado != EstadoPedido.EN_PREPARACION:
             raise ValueError(f"No se puede marcar como listo en estado {self.estado}")
         self.estado = EstadoPedido.LISTO
+        self.fecha_actualizacion = datetime.now()
+    
+    def entregar(self):
+        if self.estado != EstadoPedido.LISTO:
+            raise ValueError(f"No se puede entregar en estado {self.estado}")
+        self.estado = EstadoPedido.ENTREGADO
+        self.fecha_actualizacion = datetime.now()
+    
+    def cancelar(self):
+        if self.estado in (EstadoPedido.ENTREGADO,):
+            raise ValueError(f"No se puede cancelar un pedido {self.estado}")
+        self.estado = EstadoPedido.CANCELADO
         self.fecha_actualizacion = datetime.now()
     
     def to_dict(self) -> dict:
